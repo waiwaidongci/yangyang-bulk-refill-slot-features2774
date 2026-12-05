@@ -1,0 +1,45 @@
+{
+  "key": "main",
+  "candidates": [
+    {
+      "id": "bottle-north",
+      "title": "North station oil",
+      "facets": {
+        "product": 1,
+        "fallback_ml": 800,
+        "station": 1,
+        "walk_seconds": 10,
+        "serving_ml": 100
+      },
+      "begin": 100,
+      "end": 5000
+    },
+    {
+      "id": "bottle-west",
+      "title": "West station oil",
+      "facets": {
+        "product": 1,
+        "fallback_ml": 1200,
+        "station": 2,
+        "walk_seconds": 185,
+        "serving_ml": 100
+      },
+      "begin": 130,
+      "end": 5000
+    },
+    {
+      "id": "bottle-east",
+      "title": "East station grains",
+      "facets": {
+        "product": 2,
+        "fallback_ml": 3500,
+        "station": 3,
+        "walk_seconds": 12,
+        "serving_ml": 500
+      },
+      "begin": 100,
+      "end": 5000
+    }
+  ],
+  "aliases": {}
+}

@@ -1,0 +1,283 @@
+[
+  {
+    "action": "stage-catalog",
+    "data": {
+      "key": "main",
+      "candidates": [
+        {
+          "id": "bottle-north",
+          "title": "North station oil",
+          "facets": {
+            "product": 1,
+            "fallback_ml": 800,
+            "station": 1,
+            "walk_seconds": 10,
+            "serving_ml": 100
+          },
+          "begin": 100,
+          "end": 5000
+        },
+        {
+          "id": "bottle-west",
+          "title": "West station oil",
+          "facets": {
+            "product": 1,
+            "fallback_ml": 1200,
+            "station": 2,
+            "walk_seconds": 185,
+            "serving_ml": 100
+          },
+          "begin": 130,
+          "end": 5000
+        },
+        {
+          "id": "bottle-east",
+          "title": "East station grains",
+          "facets": {
+            "product": 2,
+            "fallback_ml": 3500,
+            "station": 3,
+            "walk_seconds": 12,
+            "serving_ml": 500
+          },
+          "begin": 100,
+          "end": 5000
+        }
+      ],
+      "aliases": {}
+    },
+    "expect": {
+      "revision": 1,
+      "created": true
+    }
+  },
+  {
+    "action": "stage-policy",
+    "data": {
+      "key": "main",
+      "policy": {
+        "contract": 2,
+        "max_age": 60,
+        "fallback_pct": 50,
+        "uptime_grace": 0,
+        "soon_minutes": 3,
+        "window_minutes": 10,
+        "walk_weight": 2
+      }
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "publish-catalog",
+    "data": {
+      "key": "main",
+      "revision": 1,
+      "generation": 0,
+      "reason": "operator release"
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "publish-policy",
+    "data": {
+      "key": "main",
+      "revision": 1,
+      "generation": 0,
+      "reason": "operator release"
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "stage-catalog",
+    "data": {
+      "key": "main",
+      "candidates": [
+        {
+          "id": "bottle-north",
+          "title": "North station oil",
+          "facets": {
+            "product": 1,
+            "fallback_ml": 800,
+            "station": 1,
+            "walk_seconds": 10,
+            "serving_ml": 100
+          },
+          "begin": 100,
+          "end": 5000
+        },
+        {
+          "id": "bottle-west",
+          "title": "West station oil",
+          "facets": {
+            "product": 1,
+            "fallback_ml": 1200,
+            "station": 2,
+            "walk_seconds": 185,
+            "serving_ml": 100
+          },
+          "begin": 130,
+          "end": 5000
+        },
+        {
+          "id": "bottle-east",
+          "title": "East station grains",
+          "facets": {
+            "product": 2,
+            "fallback_ml": 3500,
+            "station": 3,
+            "walk_seconds": 12,
+            "serving_ml": 500
+          },
+          "begin": 100,
+          "end": 5000
+        }
+      ],
+      "aliases": {}
+    },
+    "expect": {
+      "revision": 1,
+      "created": false
+    }
+  },
+  {
+    "action": "publish-policy",
+    "data": {
+      "key": "main",
+      "revision": 1,
+      "generation": 0,
+      "reason": "operator release"
+    },
+    "error": 409
+  },
+  {
+    "action": "rank-refill-slots",
+    "data": {
+      "key": "main",
+      "decision": "before-reading",
+      "time": 125,
+      "product": 1,
+      "quantity_ml": 500
+    },
+    "expect": {
+      "count": 1,
+      "contract": 2
+    }
+  },
+  {
+    "action": "record-signal",
+    "data": {
+      "event": "unknown-unit",
+      "subject": "bottle-north",
+      "kind": "capacity",
+      "time": 118,
+      "value": 12,
+      "details": {
+        "key": "main",
+        "station": 1,
+        "contract": 3
+      }
+    },
+    "error": 422
+  },
+  {
+    "action": "record-signal",
+    "data": {
+      "event": "read-12",
+      "subject": "bottle-north",
+      "kind": "capacity",
+      "time": 118,
+      "value": 12,
+      "details": {
+        "key": "main",
+        "station": 1,
+        "contract": 1
+      }
+    },
+    "expect": {
+      "inserted": true
+    }
+  },
+  {
+    "action": "explain-slot-capacity",
+    "data": {
+      "key": "main",
+      "slot": "bottle-north",
+      "time": 125
+    },
+    "expect": {
+      "capacity_ml": 1200,
+      "source": "converted"
+    }
+  },
+  {
+    "action": "rank-refill-slots",
+    "data": {
+      "key": "main",
+      "decision": "slot-choice",
+      "time": 125,
+      "product": 1,
+      "quantity_ml": 500
+    },
+    "expect": {
+      "count": 2,
+      "contract": 2
+    }
+  },
+  {
+    "action": "record-signal",
+    "data": {
+      "event": "down-5",
+      "subject": "bottle-north",
+      "kind": "downtime",
+      "time": 126,
+      "value": 100,
+      "details": {
+        "key": "main",
+        "station": 1
+      }
+    },
+    "expect": {
+      "inserted": true
+    }
+  },
+  {
+    "action": "rank-refill-slots",
+    "data": {
+      "key": "main",
+      "decision": "after-outage",
+      "time": 127,
+      "product": 1,
+      "quantity_ml": 500
+    },
+    "expect": {
+      "count": 1,
+      "suppressed": {
+        "outside_window": 0,
+        "down": 1,
+        "capacity": 0
+      }
+    }
+  },
+  {
+    "action": "audit-refill-coverage",
+    "data": {
+      "key": "main",
+      "product": 1,
+      "time": 200
+    },
+    "expect": {
+      "coverage": {
+        "native": 0,
+        "converted": 0,
+        "incompatible": 0,
+        "missing_or_stale": 2
+      }
+    }
+  }
+]

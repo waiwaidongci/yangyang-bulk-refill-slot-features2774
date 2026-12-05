@@ -1,0 +1,12 @@
+{
+  "key": "main",
+  "policy": {
+    "contract": 2,
+    "max_age": 60,
+    "fallback_pct": 50,
+    "uptime_grace": 0,
+    "soon_minutes": 3,
+    "window_minutes": 10,
+    "walk_weight": 2
+  }
+}
