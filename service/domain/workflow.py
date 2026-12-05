@@ -1,11 +1,12 @@
 """Wire catalog and policy release, event intake and delivery boundaries."""
-from . import catalog, decisions, policy, revisions, signals
+from . import catalog, decisions, policy, revisions, search, signals
 
 
 def configure(db):
     revisions.configure(db)
     signals.configure(db)
     decisions.configure(db)
+    search.configure(db)
 
 
 def stage_policy(db, data):
@@ -72,6 +73,10 @@ ACTIONS = {
     "list-decisions": decisions.list_recent,
     "close-decision": lambda db, data: decisions.finish(db, data, policy.DISPOSITIONS),
     "outcome-totals": count_outcomes,
+    "record-search": search.record,
+    "seal-search-week": search.seal,
+    "suggest-search-terms": search.suggest,
+    "search-publications": search.publications,
 }
 
 ACTIONS.update(policy.EXTRA_ACTIONS)

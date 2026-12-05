@@ -1,0 +1,56 @@
+[
+  {
+    "action": "record-search",
+    "data": {
+      "week": 7,
+      "seal": true,
+      "households": {
+        "h1": ["bottle", "berry"], "h2": ["bottle", "berry"],
+        "h3": ["bottle", "berry"], "h4": ["bottle", "berry"],
+        "h5": ["bottle"], "h6": ["bottle"], "h7": ["bottle"],
+        "h8": ["bottle"], "h9": ["bottle"], "h10": ["bottle"],
+        "h11": ["berry"], "h12": ["berry"], "h13": ["berry"], "h14": ["berry"],
+        "h21": ["beet"], "h22": ["beet"], "h23": ["beet"],
+        "h24": ["beet"], "h25": ["beet"], "h26": ["beet"], "h27": ["beet"]
+      }
+    },
+    "expect": {
+      "week": 7,
+      "sealed": true,
+      "changed": true,
+      "records": 25,
+      "households": 21
+    }
+  },
+  {
+    "action": "suggest-search-terms",
+    "data": {"week": 7, "prefix": "bo"},
+    "expect": {
+      "suggestions": [{"term": "bottle", "count": 10}],
+      "published": ["bottle"]
+    }
+  },
+  {
+    "action": "suggest-search-terms",
+    "data": {"week": 7, "prefix": "be"},
+    "expect": {
+      "suggestions": [{"term": "beet", "count": 7}],
+      "published": ["beet"]
+    }
+  },
+  {
+    "action": "suggest-search-terms",
+    "data": {"week": 7, "prefix": "be"},
+    "expect": {
+      "suggestions": [{"term": "beet", "count": 7}],
+      "published": ["beet"]
+    }
+  },
+  {
+    "action": "search-publications",
+    "data": {"week": 7},
+    "expect": {
+      "terms": [{"term": "beet", "count": 7}, {"term": "bottle", "count": 10}]
+    }
+  }
+]

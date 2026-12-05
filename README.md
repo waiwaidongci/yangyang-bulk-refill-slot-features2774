@@ -24,4 +24,4 @@ docker compose exec api python3 -m service audit
 docker compose down
 ```
 
-Compose 默认绑定本机端口 19518，命名卷保留数据库。查看 [HTTP 接口](docs/API.md)、[运维说明](docs/OPERATIONS.md)与[业务演示](docs/SCENARIO.md)。
+Compose 默认绑定本机端口 19518，命名卷保留数据库。查看 [HTTP 接口](docs/API.md)、[运维说明](docs/OPERATIONS.md)、[业务演示](docs/SCENARIO.md)与[每周搜词补全](docs/SEARCH.md)。
